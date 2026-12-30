@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+//    Function Name : StringToggle
+//    Description   : Accepts a string from the user and toggles the case of each character.
+//
+//    Input         : str
+//
+//    Output        : Input "Marvellous Multi OS" -> mARVELLOUS mULTI os
+//
+//    Author        : Siddharth Santosh Malakar
+//    Date          : 2026-12-30
+//
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+void StringToggle(char *str)
+{
+    int iCnt = 0;
+
+    while(str[iCnt] != '\0')
+    {
+        if(islower(str[iCnt]))
+        {
+            str[iCnt] = toupper(str[iCnt]);
+        }
+        else if(isupper(str[iCnt]))
+        {
+            str[iCnt] = tolower(str[iCnt]);
+        }
+        iCnt++;
+    }
+
+    printf("Modified String is : %s\n", str);
+}
+
+int main()
+{
+    char Arr[20];
+
+    printf("Enter String :\n");
+    scanf("%[^'\n]s", Arr);
+
+    StringToggle(Arr);
+
+    return EXIT_SUCCESS;
+}
